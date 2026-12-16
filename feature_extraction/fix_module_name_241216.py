@@ -22,11 +22,9 @@ def fix_module_name(read_list, save_dir):
                 for line in read_file:
                     if line.startswith("COMPONENTS"):
                         READ_COMPONENTS = True
-                        continue
-                    elif "END COMPONENTS" in line:
+                    elif line.startswith("END COMPONENTS"):
                         READ_COMPONENTS = False
-                        continue
-                    if READ_COMPONENTS:
+                    elif READ_COMPONENTS:
                         ret = re.match(r'^\-\s.*?\s(.*?)\s\+.*$', line)
                         if ret:
                             stdcell_name = ret.group(1)
